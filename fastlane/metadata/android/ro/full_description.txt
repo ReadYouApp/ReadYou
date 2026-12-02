@@ -1,16 +1,16 @@
-<i>Read You</i> Un cititor RSS modern și elegant cu design <a href='https://m3.material.io/' target='_blank' rel='nofollow'>Material You </a> 
+<i>Read You</i> Un cititor RSS modern și elegant, cu design <a href='https://m3.material.io/' target='_blank' rel='nofollow'>Material You </a>
 
-<b>Caracteristici:</b>
+<b>Funcții:</b>
 
-* Abonare la Link-uri de flux
+* Abonare la linkuri de feed
 * Import din OPML
-* Sincronizare articol
-* Notificare de actualizare a articolului
-* Analiza conținutul complet
-* Filtrare necitite și marcate cu stea
-* Grupare a feed-urilor
+* Sincronizarea articolelor
+* Notificare la actualizarea articolelor
+* Analiză a conținutului complet
+* Filtrare după necitite și marcate cu stea
+* Gruparea fluxurilor
 * Localizare
-* Exportare ca OPML
+* Export ca OPML
 * Căutare de articole
 
-Va urma…
+Urmează și altele…
