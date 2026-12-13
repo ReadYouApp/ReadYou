@@ -1,5 +1,13 @@
 package me.ash.reader.ui.page.home.reading
 
+import kotlinx.coroutines.Job
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.core.animate
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -44,6 +52,7 @@ import kotlinx.coroutines.launch
 import me.ash.reader.R
 import me.ash.reader.infrastructure.android.TextToSpeechManager
 import me.ash.reader.infrastructure.preference.LocalPullToSwitchArticle
+import me.ash.reader.infrastructure.preference.LocalSwipeToSwitchArticle
 import me.ash.reader.infrastructure.preference.LocalReadingAutoHideToolbar
 import me.ash.reader.infrastructure.preference.LocalReadingBoldCharacters
 import me.ash.reader.infrastructure.preference.LocalReadingTextLineHeight
@@ -71,6 +80,7 @@ fun ReadingPage(
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
     val isPullToSwitchArticleEnabled = LocalPullToSwitchArticle.current.value
+    val isSwipeToSwitchArticleEnabled = LocalSwipeToSwitchArticle.current.value
     val readingUiState = viewModel.readingUiState.collectAsStateValue()
     val readerState = viewModel.readerStateStateFlow.collectAsStateValue()
     val boldCharacters = LocalReadingBoldCharacters.current
@@ -97,6 +107,8 @@ fun ReadingPage(
     //    }
 
     var bringToTop by remember { mutableStateOf(false) }
+    // 0: vertical transition, 1: swiped to next article, -1: swiped to previous article
+    var swipeDirection by remember { mutableStateOf(0) }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -140,6 +152,16 @@ fun ReadingPage(
                                 }
                             val exit = 100
                             val enter = exit * 2
+                            val horizontal = swipeDirection
+                            if (
+                                horizontal != 0 &&
+                                    initialState.articleId != targetState.articleId
+                            ) {
+                                return@AnimatedContent slideInHorizontally(tween(300)) {
+                                    it * horizontal
+                                } togetherWith
+                                    slideOutHorizontally(tween(300)) { -it * horizontal }
+                            }
                             (slideInVertically(
                                 initialOffsetY = { (it * 0.2f * direction).toInt() },
                                 animationSpec =
@@ -179,6 +201,7 @@ fun ReadingPage(
                                         onLoadNext =
                                             if (isNextArticleAvailable) {
                                                 {
+                                                    swipeDirection = 0
                                                     val (id, index) = readerState.nextArticle
                                                     onLoadArticle(id, index)
                                                 }
@@ -186,6 +209,7 @@ fun ReadingPage(
                                         onLoadPrevious =
                                             if (isPreviousArticleAvailable) {
                                                 {
+                                                    swipeDirection = 0
                                                     val (id, index) = readerState.previousArticle
                                                     onLoadArticle(id, index)
                                                 }
@@ -238,8 +262,55 @@ fun ReadingPage(
                                             )
                                         }
                                 ) {
+                                    // Swipe left: next article, swipe right: previous article
+                                    var dragOffset by remember { mutableStateOf(0f) }
+                                    var settleJob by remember { mutableStateOf<Job?>(null) }
+                                    val finishSwipe by rememberUpdatedState { width: Int ->
+                                        val threshold = width * 0.25f
+                                        val next = readerState.nextArticle
+                                        val previous = readerState.previousArticle
+                                        if (dragOffset < -threshold && next != null) {
+                                            swipeDirection = 1
+                                            onLoadArticle(next.articleId, next.index)
+                                        } else if (dragOffset > threshold && previous != null) {
+                                            swipeDirection = -1
+                                            onLoadArticle(previous.articleId, previous.index)
+                                        } else {
+                                            settleJob =
+                                                scope.launch {
+                                                    animate(dragOffset, 0f) { value, _ ->
+                                                        dragOffset = value
+                                                    }
+                                                }
+                                        }
+                                    }
+                                    val canDrag by rememberUpdatedState { offset: Float ->
+                                        if (offset < 0f) readerState.nextArticle != null
+                                        else readerState.previousArticle != null
+                                    }
+
                                     Box(
-                                        modifier = Modifier.fillMaxSize(),
+                                        modifier =
+                                            Modifier.fillMaxSize()
+                                                .pointerInput(isSwipeToSwitchArticleEnabled) {
+                                                    if (!isSwipeToSwitchArticleEnabled) return@pointerInput
+                                                    var distance = 0f
+                                                    detectHorizontalDragGestures(
+                                                        onDragStart = {
+                                                            settleJob?.cancel()
+                                                            distance = dragOffset
+                                                        },
+                                                        onDragEnd = { finishSwipe(size.width) },
+                                                        onDragCancel = { finishSwipe(0x7fffffff) },
+                                                    ) { _, amount ->
+                                                        distance += amount
+                                                        // Resist if there is no article that way
+                                                        dragOffset =
+                                                            if (canDrag(distance)) distance
+                                                            else distance * 0.2f
+                                                    }
+                                                }
+                                                .graphicsLayer { translationX = dragOffset },
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Content(
@@ -291,6 +362,7 @@ fun ReadingPage(
                         onUnread = { viewModel.updateReadStatus(it) },
                         onStarred = { viewModel.updateStarredStatus(it) },
                         onNextArticle = {
+                            swipeDirection = 0
                             readerState.nextArticle?.let {
                                 val (id, index) = it
                                 onLoadArticle(id, index)

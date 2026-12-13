@@ -353,4 +353,8 @@
     <string name="enable">Aktivieren</string>
     <string name="disable">Deaktivieren</string>
     <string name="apply">Anwenden</string>
+    <string name="switch_article">Artikel wechseln</string>
+    <string name="switch_article_off">Aus</string>
+    <string name="switch_article_pull">Nach oben oder unten ziehen</string>
+    <string name="switch_article_swipe">Nach links oder rechts wischen</string>
 </resources>
