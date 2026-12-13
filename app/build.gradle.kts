@@ -57,6 +57,11 @@ android {
         room { schemaDirectory("$projectDir/schemas") }
 
         ksp { arg("room.incremental", "true") }
+
+        // Fork: arm64 only; the release workflow passes the version.
+        ndk { abiFilters += "arm64-v8a" }
+        (findProperty("fork-version-name") as String?)?.let { versionName = it }
+        (findProperty("fork-version-code") as String?)?.let { versionCode = it.toInt() }
     }
 
     flavorDimensions.add("channel")

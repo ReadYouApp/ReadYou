@@ -1,0 +1,68 @@
+name: "Fork release"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fork-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Work out version
+        id: ver
+        run: |
+          base=$(grep -oP '^\s*versionName = "\K[0-9]+(\.[0-9]+)*(?=")' app/build.gradle.kts | head -1)
+          code=$(grep -oP '^\s*versionCode = \K[0-9]+' app/build.gradle.kts | head -1)
+          if [ -z "$base" ] || [ -z "$code" ]; then
+            echo "Could not read versionName or versionCode from app/build.gradle.kts" >&2
+            exit 1
+          fi
+          version="${base}.${GITHUB_RUN_NUMBER}"
+          version_code=$((code * 1000 + GITHUB_RUN_NUMBER))
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "Building ReadYou $version (versionCode $version_code)"
+
+      - name: Build arm64 APK
+        run: >
+          ./gradlew assembleGithubRelease
+          -Pfork-version-name=${{ steps.ver.outputs.version }}
+          -Pfork-version-code=${{ steps.ver.outputs.version_code }}
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/github/release/*.apk)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK, found ${#apks[@]}" >&2
+            ls -la app/build/outputs/apk/github/release/ || true
+            exit 1
+          fi
+          out="ReadYou-arm64-v8a-${VERSION}.apk"
+          cp "${apks[0]}" "$out"
+          printf 'ReadYou %s, arm64-v8a only.\n\nBuilt from %s.\n' "$VERSION" "$GITHUB_SHA" > notes.md
+          gh release create "v${VERSION}" "$out" \
+            --target "$GITHUB_SHA" \
+            --title "ReadYou ${VERSION}" \
+            --notes-file notes.md \
+            --latest

@@ -18,3 +18,4 @@ jobs:
               with:
                   name: ReadYou-GitHub-Build-${{ github.sha }}
                   path: app/build/outputs/apk/github/release/*.apk
+                  retention-days: 1
