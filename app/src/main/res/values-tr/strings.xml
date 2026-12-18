@@ -64,9 +64,9 @@
     <string name="mark_as_unstar">Yıldızsız olarak işaretle</string>
     <string name="one_day">1g</string>
     <string name="three_days">3g</string>
-    <string name="in_coding">Kodlama aşamasında</string>
+    <string name="in_coding">Devam ediyor</string>
     <string name="accounts">Hesaplar</string>
-    <string name="accounts_desc">Yerel, FreshRSS</string>
+    <string name="accounts_desc">Yerel, hizmetler, kendin barındırma</string>
     <string name="color_and_style">Renk ve stil</string>
     <string name="languages">Dil</string>
     <string name="use_device_languages">Cihaz dilini kullan</string>
@@ -121,8 +121,8 @@
     <string name="images">Resimler</string>
     <string name="rounded_corners">Yuvarlatılmış köşeler</string>
     <string name="videos">Videolar</string>
-    <string name="align_start">Sola hizala</string>
-    <string name="align_end">Sağa hizala</string>
+    <string name="align_start">Başa hizala</string>
+    <string name="align_end">Sona hizala</string>
     <string name="center_text">Metni ortala</string>
     <string name="external_fonts">Harici yazı tipleri</string>
     <string name="title">Başlık</string>
@@ -165,7 +165,7 @@
     <string name="basic_colors">Temel renkler</string>
     <string name="color_and_style_desc">Tema, renk stili, yazı tipi boyutu</string>
     <string name="interaction">Kullanım</string>
-    <string name="tos_content"><h5> Gizlilik politikası </h5> <br/> <p> Gizliliğinizi çok ciddiye alıyoruz. </p> <br/> <p> <b>Read You</b> herhangi bir kullanıcı verisi toplamaz ve tüm hassas bilgiler (şifreler ve diğer hesap bilgileri) cihazınızdaki yerel uygulama veritabanında güvenli bir şekilde saklanır. </p> <br/> <p> <b>Read You</b> size hizmet sağlamak için aşağıdaki izinleri kullanacaktır. </p> <br/> <p> - Ağa erişim izni (belirttiğiniz şekilde çevrimiçi içeriğe erişmek için) </p> <p> - Ağ durumunu al izni (cihazın o anda kullanılabilir ağ koşullarına sahip olup olmadığını öğrenmek için) </p> <p> - Arka plan hizmeti izni (favorilerinizi düzenli ve otomatik olarak senkronize etmek için) </p> <br/> <br/> <h5> Üçüncü taraf hizmetleri </h5> <br/> <p> Bu politika <b>Read You</b> ile birlikte kullandığınız üçüncü taraf hizmetleri için geçerli değildir. Kullandığınız üçüncü taraf hizmetlerinin gizlilik politikalarını kendi web sitelerinde inceleyebilirsiniz </p> <br/> <br/> <h5> Feragatnameler </h5> <br/> <p> <b> Read You</b> yalnızca bir içerik toplama aracıdır. <b> Read You</b> kullanımınız ülkenizin ve bölgenizin yasa ve yönetmeliklerine tabidir ve eylemlerinizden kaynaklanan her türlü sorumluluk şahsen size ait olacaktır. </p> <br/> <br/> <h5> Açık kaynak lisansı </h5> <br/> <p> <b> Read You</b>, <b>Read You</b> kaynak kodunu ücretsiz olarak kullanmanıza, referans vermenize ve değiştirmenize izin veren, ancak değiştirilmiş ve türetilmiş kodun kapalı kaynaklı ticari yazılım olarak dağıtılmasına ve satılmasına izin vermeyen GNU GPL 3.0 Açık Kaynak Lisansı[1] kapsamında açık kaynaklı bir projedir. Ayrıntılar için lütfen GNU GPL 3.0 Açık Kaynak Lisansının tamamına bakın[2]. </p> <br/> <br/> <h5> Ek </h5> <br/> <p> - [1] https://github.com/ReadYouApp/ReadYou </p> <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p></string>
+    <string name="tos_content"><h5> Gizlilik politikası </h5> <br/> <p> Gizliliğinizi çok ciddiye alıyoruz. </p> <br/> <p> <b>Read You</b> herhangi bir kullanıcı verisi toplamaz ve tüm hassas bilgiler (şifreler ve diğer hesap bilgileri) cihazınızdaki yerel uygulama veritabanında güvenli bir şekilde saklanır. </p> <br/> <p> <b>Read You</b> size hizmet sağlamak için aşağıdaki izinleri kullanacaktır. </p> <br/> <p> - Ağa erişim izni (belirttiğiniz şekilde çevrimiçi içeriğe erişmek için) </p> <p> - Ağ durumunu al izni (cihazın o anda kullanılabilir ağ koşullarına sahip olup olmadığını öğrenmek için) </p> <p> - Arka plan hizmeti izni (favorilerinizi düzenli ve otomatik olarak senkronize etmek için) </p> <br/> <br/> <h5> Üçüncü taraf hizmetleri </h5> <br/> <p> Bu politika <b>Read You</b> ile birlikte kullandığınız üçüncü taraf hizmetleri için geçerli değildir. Kullandığınız üçüncü taraf hizmetlerinin gizlilik politikalarını kendi web sitelerinde inceleyebilirsiniz </p> <br/> <br/> <h5> Feragatnameler </h5> <br/> <p> <b>Read You</b> yalnızca bir içerik toplama aracıdır. <b>Read You</b> kullanımınız ülkenizin ve bölgenizin yasa ve yönetmeliklerine tabidir ve eylemlerinizden kaynaklanan her türlü sorumluluk şahsen size ait olacaktır. </p> <br/> <br/> <h5> Açık kaynak lisansı </h5> <br/> <p> <b>Read You</b>, <b>Read You</b> kaynak kodunu ücretsiz olarak kullanmanıza, referans vermenize ve değiştirmenize izin veren, ancak değiştirilmiş ve türetilmiş kodun kapalı kaynaklı ticari yazılım olarak dağıtılmasına ve satılmasına izin vermeyen GNU GPL 3.0 Açık Kaynak Lisansı[1] kapsamında açık kaynaklı bir projedir. Ayrıntılar için lütfen GNU GPL 3.0 Açık Kaynak Lisansının tamamına bakın[2]. </p> <br/> <br/> <h5> Ek </h5> <br/> <p> - [1] https://github.com/ReadYouApp/ReadYou </p> <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p></string>
     <string name="use_device_theme">Cihaz temasını kullan</string>
     <string name="interaction_desc">Başlangıç sayfası, hareketler</string>
     <string name="primary_color_hint">#666666 veya 666666 gibi</string>
@@ -242,7 +242,7 @@
     <string name="self_hosted">Kendin barındırma</string>
     <string name="add_accounts_desc">Yerel, hizmetler, kendin barındırma</string>
     <string name="add">Ekle</string>
-    <string name="accounts_tips">Değiştirmek için besleme sayfasındaki hesap adına dokunabilirsiniz</string>
+    <string name="accounts_tips">Besleme sayfasındaki hesap adına dokunarak hesaplar arasında geçiş yapabilirsiniz</string>
     <string name="switch_account">Değiştir</string>
     <string name="username">Kullanıcı adı</string>
     <string name="password">Parola</string>
@@ -290,7 +290,7 @@
     <string name="shared_content">Paylaşılan içerik</string>
     <string name="only_link">Yalnızca bağlantı</string>
     <string name="title_and_link">Başlık ve bağlantı</string>
-    <string name="keep_archived_tips">Arşivlenen ögeler okundu olarak işaretlenen, yıldızlanmayan ve etiketlenmeyen makalelerdir. \"Arşivlenmiş makaleleri sakla\" ayarı yalnızca bu aygıtlarda etkilidir. Daha eski arşivlenmiş makaleler bu aygıtlardan silinecektir. Makalelerin silinmesi geri alınamaz.</string>
+    <string name="keep_archived_tips">Arşivlenen ögeler okundu olarak işaretlenen, yıldızlanmayan ve etiketlenmeyen makalelerdir. \"Arşivlenmiş makaleleri sakla\" ayarı yalnızca bu aygıtta etkilidir. Daha eski arşivlenmiş makaleler bu aygıttan silinecektir. Makalelerin silinmesi geri alınamaz.</string>
     <string name="troubleshooting">Sorun giderme</string>
     <string name="troubleshooting_desc">Hata bildirimi, uygulama tercihleri</string>
     <string name="bug_report">Hata bildirimi</string>
@@ -325,7 +325,7 @@
     <string name="no_unread_articles">Okunmamış makale yok</string>
     <string name="apply">Uygula</string>
     <string name="notifications">Bildirimler</string>
-    <string name="all_deny_open_in_browser_toast">\"%1$s\" grubundaki tüm makaleleri varsayılan tarayıcıda açma işlemi engellendi.</string>
+    <string name="all_deny_open_in_browser_toast">\"%1$s\" grubundaki tüm makaleleri varsayılan tarayıcıda açma işlemi engellendi</string>
     <string name="client_certificate">İstemci sertifikası (isteğe bağlı)</string>
     <string name="content_renderer">İçerik Oluşturucu</string>
     <string name="only_available_on_webview">Yalnızca WebView içerik işleyicisi kullanılırken kullanılabilir</string>
