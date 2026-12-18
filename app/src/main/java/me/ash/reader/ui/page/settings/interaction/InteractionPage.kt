@@ -32,6 +32,9 @@ import me.ash.reader.infrastructure.preference.LocalMarkAsReadOnScroll
 import me.ash.reader.infrastructure.preference.LocalOpenLink
 import me.ash.reader.infrastructure.preference.LocalOpenLinkSpecificBrowser
 import me.ash.reader.infrastructure.preference.LocalPullToSwitchArticle
+import me.ash.reader.infrastructure.preference.LocalSwipeToSwitchArticle
+import me.ash.reader.infrastructure.preference.PullToSwitchArticlePreference
+import me.ash.reader.infrastructure.preference.SwipeToSwitchArticlePreference
 import me.ash.reader.infrastructure.preference.LocalSettings
 import me.ash.reader.infrastructure.preference.LocalSharedContent
 import me.ash.reader.infrastructure.preference.LocalSortUnreadArticles
@@ -65,6 +68,21 @@ fun InteractionPage(
     val hideEmptyGroups = LocalHideEmptyGroups.current
     val sortUnreadArticles = LocalSortUnreadArticles.current
     val pullToSwitchArticle = LocalPullToSwitchArticle.current
+    val swipeToSwitchArticle = LocalSwipeToSwitchArticle.current
+    // label, pull enabled, swipe enabled
+    val switchArticleModes =
+        listOf(
+            Triple(R.string.switch_article_off, false, false),
+            Triple(R.string.switch_article_pull, true, false),
+            Triple(R.string.switch_article_swipe, false, true),
+        )
+    val currentSwitchArticleMode =
+        when {
+            pullToSwitchArticle.value -> switchArticleModes[1]
+            swipeToSwitchArticle.value -> switchArticleModes[2]
+            else -> switchArticleModes[0]
+        }
+    var switchArticleDialogVisible by remember { mutableStateOf(false) }
     val openLink = LocalOpenLink.current
     val openLinkSpecificBrowser = LocalOpenLinkSpecificBrowser.current
     val sharedContent = LocalSharedContent.current
@@ -192,12 +210,10 @@ fun InteractionPage(
                         text = stringResource(R.string.reading_page),
                     )
                     SettingItem(
-                        title = stringResource(id = R.string.pull_to_switch_article),
-                        onClick = { pullToSwitchArticle.toggle(context, scope) }) {
-                        RYSwitch(activated = pullToSwitchArticle.value) {
-                            pullToSwitchArticle.toggle(context, scope)
-                        }
-                    }
+                        title = stringResource(R.string.switch_article),
+                        desc = stringResource(currentSwitchArticleMode.first),
+                        onClick = { switchArticleDialogVisible = true },
+                    ) {}
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Subtitle(
@@ -244,6 +260,23 @@ fun InteractionPage(
             }
         }
     )
+
+    RadioDialog(
+        visible = switchArticleDialogVisible,
+        title = stringResource(R.string.switch_article),
+        options = switchArticleModes.map { mode ->
+            val (label, pull, swipe) = mode
+            RadioDialogOption(
+                text = stringResource(label),
+                selected = mode == currentSwitchArticleMode,
+            ) {
+                PullToSwitchArticlePreference(pull).put(context, scope)
+                SwipeToSwitchArticlePreference(swipe).put(context, scope)
+            }
+        },
+    ) {
+        switchArticleDialogVisible = false
+    }
 
     RadioDialog(
         visible = initialPageDialogVisible,

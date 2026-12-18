@@ -386,4 +386,8 @@
     <string name="parse_full_content_desc">Fetch full articles from webpages</string>
     <string name="enable">Enable</string>
     <string name="disable">Disable</string>
+    <string name="switch_article">Switch article</string>
+    <string name="switch_article_off">Off</string>
+    <string name="switch_article_pull">Pull up or down</string>
+    <string name="switch_article_swipe">Swipe left or right</string>
 </resources>
