@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Local RSS and Atom reader"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Read You community preview"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Read You Preview"
+    }
+  ]
+}
