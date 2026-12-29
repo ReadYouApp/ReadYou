@@ -51,6 +51,7 @@ fun FlowPageStylePage(
     var topBarTonalElevationDialogVisible by remember { mutableStateOf(false) }
     var articleListTonalElevationDialogVisible by remember { mutableStateOf(false) }
     var articleListReadIndicatorDialogVisible by remember { mutableStateOf(false) }
+    var showArticleListImageDialog by remember { mutableStateOf(false) }
     var showArticleListDescDialog by remember { mutableStateOf(false) }
     var showPullToLoadDialog by remember { mutableStateOf(false) }
 
@@ -152,14 +153,11 @@ fun FlowPageStylePage(
                     }
                     SettingItem(
                         title = stringResource(R.string.article_images),
+                        desc = articleListImage.description(),
                         onClick = {
-                            (!articleListImage).put(context, scope)
+                            showArticleListImageDialog = true
                         },
-                    ) {
-                        RYSwitch(activated = articleListImage.value) {
-                            (!articleListImage).put(context, scope)
-                        }
-                    }
+                    )
                     SettingItem(
                         title = stringResource(R.string.article_desc),
                         desc = articleListDesc.description(),
@@ -335,6 +333,22 @@ fun FlowPageStylePage(
     ) {
         articleListTonalElevationDialogVisible = false
     }
+
+    RadioDialog(
+        visible = showArticleListImageDialog,
+        title = stringResource(R.string.article_images),
+        options = FlowArticleListImagePreference.values.map {
+            RadioDialogOption(
+                text = it.description(),
+                selected = it == articleListImage,
+            ) {
+                it.put(context, scope)
+            }
+        },
+        onDismissRequest = {
+            showArticleListImageDialog = false
+        }
+    )
 
     RadioDialog(
         visible = showArticleListDescDialog,

@@ -321,6 +321,9 @@
     <string name="sort_unread_articles">Ungelesene Artikel sortieren</string>
     <string name="latest">Neueste</string>
     <string name="earliest">Älteste</string>
+    <string name="none_image">Keine</string>
+    <string name="small_image">Klein</string>
+    <string name="large_image">Groß</string>
     <string name="short_desc">Kurz</string>
     <string name="long_desc">Lang</string>
     <string name="none_desc">Keine</string>
