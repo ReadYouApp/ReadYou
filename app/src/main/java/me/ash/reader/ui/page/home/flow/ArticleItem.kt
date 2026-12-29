@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -56,9 +57,11 @@ import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
 import coil.size.Precision
 import coil.size.Scale
+import coil.size.Size
 import me.ash.reader.R
 import me.ash.reader.domain.model.article.ArticleWithFeed
 import me.ash.reader.infrastructure.preference.FlowArticleListDescPreference
+import me.ash.reader.infrastructure.preference.FlowArticleListImagePreference
 import me.ash.reader.infrastructure.preference.FlowArticleReadIndicatorPreference
 import me.ash.reader.infrastructure.preference.LocalArticleListSwipeEndAction
 import me.ash.reader.infrastructure.preference.LocalArticleListSwipeStartAction
@@ -154,6 +157,24 @@ fun ArticleItem(
                     }
                 )
     ) {
+        // Large image
+        if (imgData != null && articleListImage == FlowArticleListImagePreference.LARGE) {
+            RYAsyncImage(
+                modifier = Modifier.padding(
+                        start = if (articleListFeedIcon.value) 30.dp else 0.dp,
+                        bottom = 12.dp
+                    )
+                    .fillMaxWidth()
+                    .aspectRatio(16f/9f)
+                    .clip(Shape20),
+                data = imgData,
+                scale = Scale.FILL,
+                precision = Precision.INEXACT,
+                size = Size(2000, 2000 / 16 * 9),
+                contentScale = ContentScale.Crop,
+            )
+        }
+
         // Top
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -274,8 +295,8 @@ fun ArticleItem(
                 }
             }
 
-            // Image
-            if (imgData != null && articleListImage.value) {
+            // Small image
+            if (imgData != null && articleListImage == FlowArticleListImagePreference.SMALL) {
                 RYAsyncImage(
                     modifier = Modifier.padding(start = 10.dp).size(80.dp).clip(Shape20),
                     data = imgData,
