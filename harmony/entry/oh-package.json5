@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Read You community preview for HarmonyOS",
+  "main": "",
+  "author": "",
+  "license": "GPL-3.0-only",
+  "dependencies": {}
+}

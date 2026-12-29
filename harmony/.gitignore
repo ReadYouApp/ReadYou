@@ -1,0 +1,11 @@
+/.hvigor/
+/.idea/
+/local.properties
+/oh_modules/
+/entry/oh_modules/
+/build/
+/entry/build/
+*.log
+*.p12
+*.cer
+*.p7b

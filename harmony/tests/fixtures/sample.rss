@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example written for this port. -->
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Garden &amp; weather</title>
+    <item xml:base="/weather/">
+      <title>Rain forecast &#x1F326;</title>
+      <guid isPermaLink="false">rain-1</guid>
+      <link>rain</link>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>Rain &amp; sun</p><script>discard me</script><img src="https://reader.example/never"/><p>A useful note.</p>]]></content:encoded>
+    </item>
+    <item><title>Duplicate</title><guid>rain-1</guid></item>
+    <item><title>Cloud cover</title><link>javascript:show()</link><pubDate>Not a date</pubDate></item>
+  </channel>
+</rss>

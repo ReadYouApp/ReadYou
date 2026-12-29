@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example written for this port. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="walks/">
+  <title type="html">Walks &amp;amp; trails</title>
+  <entry xml:base="articles/">
+    <id>urn:sample:boardwalk</id><title>Boardwalk</title>
+    <link href="source.xml" rel="self"/><link href="boardwalk" rel="alternate"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Boardwalk</p><iframe>discard me</iframe><p>Open after sunrise.</p></div></content>
+  </entry>
+  <entry>
+    <id>urn:sample:summary</id><title>Summaries</title>
+    <link href="file:///private.txt"/><content src="https://reader.example/never" type="text/html"/>
+    <summary>Feed summary only</summary>
+  </entry>
+</feed>

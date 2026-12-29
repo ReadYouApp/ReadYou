@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example written for this port. -->
+<opml version="2.0"><head><title>Test subscriptions</title></head><body>
+  <outline text="Local news">
+    <outline title="Plants &amp; &quot;weather&quot;" xmlUrl="https://reader.example/feed.xml?x=1&amp;y=2"/>
+    <outline text="Duplicate" xmlUrl="HTTPS://reader.example:443/feed.xml?x=1&amp;y=2#list"/>
+    <outline text="Second source" xmlUrl="https://reader.example/second.xml"/>
+  </outline>
+  <outline title="Not web" xmlUrl="data:,example"/>
+  <outline title="Contains credentials" xmlUrl="https://someone@reader.example/feed.xml"/>
+</body></opml>
