@@ -62,25 +62,25 @@ class OPMLDataSource @Inject constructor(
                     )
                 }
             } else {
-                var groupId = defaultGroup.id
-                if (!outline.isDefaultGroup()) {
-                    groupId = targetAccountId.spacerDollar(UUID.randomUUID().toString())
+                val targetGroup = if (outline.isDefaultGroup()) {
+                    groupWithFeedList.first()
+                } else {
                     groupWithFeedList.addGroup(
                         Group(
-                            id = groupId,
+                            id = targetAccountId.spacerDollar(UUID.randomUUID().toString()),
                             name = outline.extractName(),
                             accountId = targetAccountId,
                         )
                     )
                 }
-                for (subOutline in outline.subElements) {
+                for (subOutline in outline.descendants()) {
                     if (subOutline != null && subOutline.attributes != null) {
-                        groupWithFeedList.addFeed(
+                        targetGroup.feeds.add(
                             Feed(
                                 id = targetAccountId.spacerDollar(UUID.randomUUID().toString()),
                                 name = subOutline.extractName(),
                                 url = subOutline.extractUrl() ?: continue,
-                                groupId = groupId,
+                                groupId = targetGroup.group.id,
                                 accountId = targetAccountId,
                                 isNotification = subOutline.extractPresetNotification(),
                                 isFullContent = subOutline.extractPresetFullContent(),
@@ -94,12 +94,25 @@ class OPMLDataSource @Inject constructor(
         return groupWithFeedList
     }
 
-    private fun MutableList<GroupWithFeed>.addGroup(group: Group) {
-        add(GroupWithFeed(group = group, feeds = mutableListOf()))
+    // The data model has flat groups: nested feeds stay in their outer group.
+    // Keep document order without recursive calls for deeply nested exports.
+    private fun Outline.descendants(): Sequence<Outline> = sequence {
+        val pending = ArrayDeque<Iterator<Outline>>()
+        pending.addLast(subElements.iterator())
+        while (pending.isNotEmpty()) {
+            val iterator = pending.last
+            if (!iterator.hasNext()) {
+                pending.removeLast()
+                continue
+            }
+            val outline = iterator.next()
+            yield(outline)
+            pending.addLast(outline.subElements.iterator())
+        }
     }
 
-    private fun MutableList<GroupWithFeed>.addFeed(feed: Feed) {
-        last().feeds.add(feed)
+    private fun MutableList<GroupWithFeed>.addGroup(group: Group): GroupWithFeed {
+        return GroupWithFeed(group = group, feeds = mutableListOf()).also { add(it) }
     }
 
     private fun MutableList<GroupWithFeed>.addFeedToDefault(feed: Feed) {
