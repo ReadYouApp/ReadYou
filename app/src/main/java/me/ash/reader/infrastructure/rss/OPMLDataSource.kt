@@ -62,12 +62,12 @@ class OPMLDataSource @Inject constructor(
                     )
                 }
             } else {
-                var groupId = defaultGroup.id
-                if (!outline.isDefaultGroup()) {
-                    groupId = targetAccountId.spacerDollar(UUID.randomUUID().toString())
+                val targetGroup = if (outline.isDefaultGroup()) {
+                    groupWithFeedList.first()
+                } else {
                     groupWithFeedList.addGroup(
                         Group(
-                            id = groupId,
+                            id = targetAccountId.spacerDollar(UUID.randomUUID().toString()),
                             name = outline.extractName(),
                             accountId = targetAccountId,
                         )
@@ -75,12 +75,12 @@ class OPMLDataSource @Inject constructor(
                 }
                 for (subOutline in outline.descendants()) {
                     if (subOutline != null && subOutline.attributes != null) {
-                        groupWithFeedList.addFeed(
+                        targetGroup.feeds.add(
                             Feed(
                                 id = targetAccountId.spacerDollar(UUID.randomUUID().toString()),
                                 name = subOutline.extractName(),
                                 url = subOutline.extractUrl() ?: continue,
-                                groupId = groupId,
+                                groupId = targetGroup.group.id,
                                 accountId = targetAccountId,
                                 isNotification = subOutline.extractPresetNotification(),
                                 isFullContent = subOutline.extractPresetFullContent(),
@@ -111,12 +111,8 @@ class OPMLDataSource @Inject constructor(
         }
     }
 
-    private fun MutableList<GroupWithFeed>.addGroup(group: Group) {
-        add(GroupWithFeed(group = group, feeds = mutableListOf()))
-    }
-
-    private fun MutableList<GroupWithFeed>.addFeed(feed: Feed) {
-        last().feeds.add(feed)
+    private fun MutableList<GroupWithFeed>.addGroup(group: Group): GroupWithFeed {
+        return GroupWithFeed(group = group, feeds = mutableListOf()).also { add(it) }
     }
 
     private fun MutableList<GroupWithFeed>.addFeedToDefault(feed: Feed) {

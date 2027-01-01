@@ -98,6 +98,7 @@ class OPMLDataSourceTest {
         Assert.assertTrue(feed.isFullContent)
         Assert.assertTrue(feed.isBrowser)
     }
+
     @Test
     fun testNestedFoldersKeepEveryFeedInOuterGroup() {
         val result = parse(fill("""
@@ -133,6 +134,24 @@ class OPMLDataSourceTest {
         Assert.assertEquals(listOf("Default feed"), result[0].feeds.map { it.name })
         Assert.assertEquals(defaultGroup.id, result[0].feeds.single().groupId)
         Assert.assertEquals(1, result.size)
+    }
+
+    @Test
+    fun testDefaultFolderAfterNamedFolderKeepsDirectAndNestedFeeds() {
+        val result = parse(fill("""
+            <outline text="Blogs">
+                <outline text="Blog" xmlUrl="https://blog.example/rss"/>
+            </outline>
+            <outline text="Default" isDefault="true">
+                <outline text="Direct" xmlUrl="https://direct.example/rss"/>
+                <outline text="Nested">
+                    <outline text="Deep" xmlUrl="https://deep.example/rss"/>
+                </outline>
+            </outline>
+        """))
+        Assert.assertEquals(listOf("Direct", "Deep"), result[0].feeds.map { it.name })
+        Assert.assertEquals(listOf("Blog"), result[1].feeds.map { it.name })
+        Assert.assertTrue(result.all { group -> group.feeds.all { it.groupId == group.group.id } })
     }
 
     @Test
